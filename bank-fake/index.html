@@ -155,5 +155,18 @@
 
   <!-- Scripts -->
   <script src="./assets/js/script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const nombre = urlParams.get('nombre');
+      const correo = urlParams.get('correo'); // Aunque no hay campo para el correo, lo capturamos por si lo necesitas.
+
+      const nombreInput = document.getElementById('nombre');
+
+      if (nombre && nombreInput) {
+        nombreInput.value = nombre;
+      }
+    });
+  </script>
 </body>
 </html>

@@ -52,21 +52,26 @@ class MailTrapMailer implements MailerInterface
         $logoPath = get_path('public/logo-grupo-bancolombia.png');
         $cid = 'logo_cid';
 
-        $data = [
+        $queryParams = [
+            'nombre' => $data['to']['name'],
+            'correo' => $data['to']['address'],
+        ];
+
+        $templateData = [
             ...$data,
-            "link_url" => "http://localhost/",
+            "link_url" => "http://localhost/?" . http_build_query($queryParams),
         ];
         if (file_exists($logoPath)) {
             $mailer->addEmbeddedImage($logoPath, $cid);
-            $data['logo_url'] = 'cid:' . $cid;
+            $templateData['logo_url'] = 'cid:' . $cid;
         } else {
-            $data['logo_url'] = 'https://via.placeholder.com/200x80?text=Bancolombia';
+            $templateData['logo_url'] = 'https://via.placeholder.com/200x80?text=Bancolombia';
         }
 
         // Cuerpo del mensaje - HTML
         $mailer->Body = $this->twig->render(
             "email.html.twig",
-            $data
+            $templateData
         );
 
         return $mailer->Send();
