@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actualización de Seguridad - Bancolombia</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #0047ab;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .logo {
+            max-width: 320px;
+            height: auto;
+            margin: 0 auto 15px;
+            display:block;
+        }
+        .security-alert {
+            background-color: #fff3e0;
+            border: 2px solid #ff9800;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .security-alert h3 {
+            color: #e65100;
+            margin: 0 0 10px 0;
+        }
+        .content {
+            margin: 25px 0;
+        }
+        .content p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        .update-button {
+            display: block;
+            width: 80%;
+            margin: 25px auto;
+            background: linear-gradient(135deg, #0047ab, #0066cc);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            text-align: center;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 71, 171, 0.3);
+        }
+        .update-button:hover {
+            background: linear-gradient(135deg, #0066cc, #0047ab);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 71, 171, 0.4);
+        }
+        .urgency-notice {
+            background-color: #ffebee;
+            border-left: 4px solid #d32f2f;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #666;
+            font-size: 12px;
+            border-top: 1px solid #ddd;
+            padding-top: 20px;
+        }
+        .contact-info {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        .warning-icon {
+            color: #d32f2f;
+            font-size: 20px;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <!-- Uso de estilos inline para máxima compatibilidad en clientes de correo -->
+            <img src="{{ logo_url }}" alt="Bancolombia" class="logo">
+        </div>
+
+        <div class="security-alert">
+            <h3>🚨 ALERTA DE SEGURIDAD IMPORTANTE</h3>
+            <p>Comunicado Oficial del Departamento de Seguridad Informática</p>
+        </div>
+
+        <div class="content">
+            <p><strong>Estimado/a: {{ to.name }}</strong></p>
+            
+            <div class="urgency-notice">
+                <span class="warning-icon">⚠️</span>
+                <strong>Asunto: {{ subject }}</strong>
+            </div>
+
+            <p>{{ texto }}</p>
+
+            <p>Debido a un reciente ataque cibernético a nuestra entidad bancaria, hemos detectado posibles vulnerabilidades en los datos de nuestros clientes. Para proteger su información y cuentas, es <strong>URGENTE</strong> que actualice sus datos de seguridad.</p>
+
+            <p>Hemos implementado medidas temporales de protección, pero requiere su colaboración inmediata para completar el proceso de seguridad.</p>
+
+            <a href="{{ link_url }}" class="update-button">
+                🔒 ACTUALIZAR MIS DATOS DE SEGURIDAD
+            </a>
+
+            <div class="contact-info">
+                <p><strong>Para su seguridad:</strong></p>
+                <p>• Este enlace es 100% seguro y encriptado<br>
+                   • El proceso tomará solo 5 minutos<br>
+                   • Nuestro equipo de seguridad lo asistirá si necesita ayuda</p>
+            </div>
+
+            <p><strong>Nota importante:</strong> Si no actualiza sus datos en las próximas 24 horas, su acceso a servicios bancarios en línea podría ser restringido temporalmente como medida de protección.</p>
+        </div>
+
+        <div class="footer">
+            <p><strong>{{ from.name }} - Departamento de Seguridad Informática</strong></p>
+            <p>Este es un mensaje automático de seguridad. Por favor no responda a este correo.</p>
+            <p>Si tiene dudas, contacte a nuestro centro de seguridad: {{ from.address  }}</p>
+            <p>© 2025 Bancolombia. Todos los derechos reservados.</p>
+        </div>
+    </div>
+</body>
+</html>
